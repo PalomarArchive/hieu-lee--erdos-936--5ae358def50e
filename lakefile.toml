@@ -1,0 +1,19 @@
+name = "erdos936"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "legendre-conjecture"
+git = "https://github.com/hieu-lee/legendre-conjecture"
+rev = "1680a3e1309e6916de330abef9c2d8221d79ec18"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

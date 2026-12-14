@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "Powerful numbers adjacent to powers of two and factorials (Erdős 936)"
+  description: >-
+    Only finitely many natural indices n give a powerful number in each of
+    the sequences 2^n + 1, 2^n - 1, n! + 1 and n! - 1. A powerful number
+    has no prime divisor of multiplicity one. The proof uses the formal
+    theorem of classical abc at exponent 4/3 to bound a positive integer
+    with a powerful neighbor by a constant times the fourth power of its
+    radical. No abc assumption remains in the four statements.
+  authors: ["Hieu Le"]
+  responsible_maintainers: ["Hieu Le"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N25, 11D75]
+sources:
+  - title: "Erdős Problem 936"
+    authors: ["Thomas Bloom"]
+    contributors:
+      - name: "Paul Erdős"
+        role: "Problem proposer"
+    type: other
+    location: "https://www.erdosproblems.com/936"
+    relationship: formalizes
+    note: "We prove affirmative answers to both signs of both finiteness questions."
+  - title: "Powerful numbers and the ABC-conjecture"
+    authors: ["David Cushing", "James Eldred Pascoe"]
+    type: paper
+    location: "https://arxiv.org/abs/1611.01192"
+    relationship: background
+    note: >-
+      Theorem 4.1 gives a more general conditional result near factorials.
+      We use a common argument for the four distance-one cases.
+  - title: "Applications of the abc conjecture to powerful numbers"
+    authors: ["CrowdMath"]
+    type: paper
+    location: "https://arxiv.org/abs/2005.07321"
+    relationship: background
+    note: "Theorem 2.3 covers positive shifts of powers under abc, including 2^n + 1."
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    location: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    relationship: background
+    note: "The associated formal proof supplies the classical abc estimate."
+related_formalizations:
+  - id: "https://github.com/steven-khimba/open-math-agents/tree/a5c628a85953a8bf0c18403a2565a496ea20481e/research/Erdos936"
+    relationship: independent
+    note: >-
+      Steven Kearney released proofs of all four claims with Codex on Lean 4.34.1
+      on December 12, 2026, as reported in google-deepmind/formal-conjectures
+      issue 10391. His release uses the finite-list form of abc. We wrote the
+      argument independently using the integer inequality on Lean 4.36.
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/7b465cb0ddde5a4b2c23aad4f2c545ce8600ae14"
+    relationship: adapts
+    note: "The four theorem signatures and definitions of Full, Powerful and EventuallyNotPowerful."
+  - id: "https://github.com/hieu-lee/legendre-conjecture/tree/1680a3e1309e6916de330abef9c2d8221d79ec18"
+    relationship: builds-on
+    note: "Checked.classicalAbc and abc_integer_bound, pinned in the Lake manifest."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: builds-on
+    note: "The classical abc theorem used via the Lean 4.36 port."
+  - id: "https://github.com/markprizmic1-source/openai-math-lean436/tree/0a39fb52b8a2f36603dd3e776b2a05e86658d0e1"
+    relationship: builds-on
+    note: "Mark Vladimir Prizmic's Lean 4.36 port, prepared with Claude."
+status:
+  scope: "All four finiteness claims. The solution supplies no explicit cutoffs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: Codex
+      tool_setup: >-
+        Located the statements, developed the common proof, wrote and checked the Lean
+        files and prepared the submission under Hieu Le's direction.
+  notes: "Hieu Le directed and authorized the project as its human maintainer."
+fidelity:
+  divergences: >-
+    No known change to the definitions or claims. Natural subtraction and the
+    convention that 0 and 1 are powerful agree with the source.
+review:
+  status: agent-reviewed
+  reviewers: ["Codex"]
+  notes: >-
+    Agent review of the proof, statement correspondence and submission package.
+    The four deliberate Comparator placeholders in Challenge are excluded from
+    the solution counts. No assertion of human peer review or priority.
